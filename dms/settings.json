@@ -457,7 +457,7 @@
       "enabled": true,
       "w": 8,
       "h": 1,
-      "deviceName": "software:DP-1",
+      "deviceName": "backlight:nvidia_0",
       "col": 0,
       "row": 1
     },
