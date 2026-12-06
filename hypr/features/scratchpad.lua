@@ -139,11 +139,41 @@ local function toggleSpecialLayer()
     end
 end
 
+-- 聚焦窗口 (供 Super+Tab 等使用)
+-- 目标在特殊工作区时: 优先切到「当前已显示该特殊区的显示器」;
+-- 该特殊区尚未在任何屏显示时, 才在当前屏打开。已在当前屏显示则原地不动 (不可 toggle, 否则会收起)。
+-- 目标在普通工作区时: 先切工作区再聚焦窗口。
+local function focusWindow(win)
+    if win == nil then return end
+    local ws = win.workspace
+    if ws ~= nil and ws.special then
+        local name = specialNameOf(ws)
+        if name ~= nil then
+            local cur = hl.get_active_monitor()
+            local holder = specialHolder(name)
+            if holder ~= nil then
+                -- 已在某块屏上显示: 是别的屏就切焦点过去 (不重新打开)
+                if cur == nil or holder.name ~= cur.name then
+                    hl.dispatch(hl.dsp.focus({ monitor = holder.name }))
+                end
+            else
+                -- 尚未显示: 在当前的屏打开
+                hl.dispatch(hl.dsp.workspace.toggle_special(name))
+            end
+            rememberSpecial(name)
+        end
+    elseif ws ~= nil then
+        hl.dispatch(hl.dsp.focus({ workspace = ws.id }))
+    end
+    hl.dispatch(hl.dsp.focus({ window = win }))
+end
+
 return {
     navWorkspace         = navWorkspace,
     moveWindowNav        = moveWindowNav,
     toggleSpecialLayer   = toggleSpecialLayer,
     toggleSpecialNamed   = toggleSpecialNamed,
     getActiveSpecialName = getActiveSpecialName,
+    focusWindow          = focusWindow,
     last                 = function() return lastSpecial end,
 }

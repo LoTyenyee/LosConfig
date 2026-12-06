@@ -38,3 +38,11 @@ hl.monitor({
     position = "auto",
     scale    = "auto",
 })
+
+-- Unknown-1: 固件 GOP 被内核登记成 simple-framebuffer (card0) 后的假输出，无 EDID。
+-- 内核没有 sysfb.off 参数（6.18/master 均无），sysfb.off=1 是无效参数；
+-- 这里直接禁掉该输出，保留 simpledrm 的 fb0 控制台。
+hl.monitor({
+    output   = "Unknown-1",
+    disabled = true,
+})

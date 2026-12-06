@@ -16,6 +16,8 @@ x-scheme-handler/calendar=dms-open.desktop;
 x-scheme-handler/mailto=dms-open.desktop;
 x-scheme-handler/geo=dms-open.desktop;
 x-scheme-handler/ton=org.telegram.desktop.desktop;
+application/wps-office.pptx=impress.desktop;
+x-scheme-handler/rayburst=rayburst-handler.desktop;
 
 [Default Applications]
 application/json=code-3.desktop
@@ -48,3 +50,5 @@ x-scheme-handler/mailto=google-chrome.desktop
 x-scheme-handler/geo=dms-open.desktop
 x-scheme-handler/ton=org.telegram.desktop.desktop
 x-scheme-handler/ccswitch=cc-switch-handler.desktop
+application/wps-office.pptx=impress.desktop
+x-scheme-handler/rayburst=rayburst-handler.desktop

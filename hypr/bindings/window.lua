@@ -3,6 +3,7 @@
 
 local mainMod       = require("apps.defs").mainMod
 local moveWindowNav = require("features.scratchpad").moveWindowNav
+local focusWindow   = require("features.scratchpad").focusWindow
 
 -- ═══════════════════════════════════════════════════════════════════════════
 -- 1. 窗口状态 (关闭 / 浮动 / 钉住 / 全屏 / 鼠标交互)
@@ -69,13 +70,14 @@ hl.bind(mainMod .. "+SHIFT+down", hl.dsp.window.move({ direction = "d" }))
 -- 4. 历史回跳 (窗口往返切换)
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- Super+Tab: 跳到"最近聚焦的非特殊工作区窗口" (特殊区不计入; A/B 交替往返)
+-- Super+Tab: 跳到最近聚焦的窗口 (含特殊工作区; 跨工作区/跨屏跟随; 再按弹回, A/B 交替往返)
+-- 自行扫描窗口的 focus_history_id (0=最近聚焦), 不依赖 get_last_window
+-- 特殊工作区已开在别的屏时, 直接切到那块屏 (见 scratchpad.focusWindow)
 hl.bind(mainMod .. "+TAB", function()
     local cur = hl.get_active_window()
     local best, bestId = nil, nil
     for _, w in ipairs(hl.get_windows()) do
-        local ws = w.workspace
-        if ws ~= nil and not ws.special and (cur == nil or w.address ~= cur.address) then
+        if cur == nil or w.address ~= cur.address then
             local id = w.focus_history_id
             if id ~= nil and id >= 0 and (bestId == nil or id < bestId) then
                 best, bestId = w, id
@@ -83,8 +85,5 @@ hl.bind(mainMod .. "+TAB", function()
         end
     end
     if best == nil then return end
-    if best.workspace ~= nil then
-        hl.dispatch(hl.dsp.focus({ workspace = best.workspace.id }))
-    end
-    hl.dispatch(hl.dsp.focus({ window = best }))
+    focusWindow(best)
 end)

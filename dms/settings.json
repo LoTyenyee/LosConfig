@@ -24,7 +24,7 @@
   "fontFamily": "Maple Mono NF CN SemiBold",
   "monoFontFamily": "Maple Mono NF CN SemiBold",
   "matugenTemplateNeovim": true,
-  "osdPowerProfileEnabled": true,
+  "osdPowerProfileEnabled": false,
   "screenPreferences": {
     "wallpaper": []
   },
@@ -179,11 +179,11 @@
       "islandNotificationPopups": true,
       "islandHomeLayout": [
         {
-          "id": "clock",
+          "id": "weather",
           "enabled": true
         },
         {
-          "id": "weather",
+          "id": "clock",
           "enabled": true
         },
         {
@@ -216,6 +216,10 @@
         },
         {
           "id": "tray",
+          "enabled": false
+        },
+        {
+          "id": "keyboardLayout",
           "enabled": false
         }
       ],
@@ -352,6 +356,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
@@ -627,10 +632,10 @@
   "springBounce": 1,
   "launcherStyle": "full",
   "notificationPopupBodyInvokesAction": false,
-  "osdWorkspaceEnabled": true,
+  "osdWorkspaceEnabled": false,
   "osdPosition": 5,
   "osdAlwaysShowValue": false,
-  "osdMediaPlaybackEnabled": true,
+  "osdMediaPlaybackEnabled": false,
   "bluetoothMprisEnabled": true,
   "powerMenuGridLayout": true,
   "powerMenuActions": [
@@ -698,5 +703,15 @@
   "dashTabPosition": "auto",
   "notificationTimeoutLow": 5000,
   "notificationShowTimeoutBar": true,
-  "displayPreviousRefreshModes": {}
+  "displayPreviousRefreshModes": {},
+  "osdAudioOutputEnabled": false,
+  "osdInputMethodEnabled": false,
+  "osdNumLockEnabled": false,
+  "osdCapsLockEnabled": false,
+  "osdMicVolumeEnabled": false,
+  "osdMicMuteEnabled": false,
+  "osdIdleInhibitorEnabled": false,
+  "osdBrightnessEnabled": false,
+  "osdMediaVolumeEnabled": false,
+  "osdVolumeEnabled": false
 }
