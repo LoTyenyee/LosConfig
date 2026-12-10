@@ -1,0 +1,12 @@
+! X11 / XWayland 资源文件
+! 由 core/startup.lua 里的 `xrdb -merge ~/.Xresources` 加载（~/.Xresources 是指向本文件的符号链接）。
+!
+! Xft.dpi = 154 = 1.6 x 96
+! Hyprland 开了 xwayland.force_zero_scaling，X11 程序按 1:1 物理像素渲染、只认 Xft.dpi，
+! 不设就只有应有大小的 1/1.6。154 让它们自己按显示器 scale 1.6 渲染（原生分辨率，清晰）。
+! 只影响 X11/XWayland 程序；Wayland 原生程序由合成器 scale 负责，与此无关。
+
+Xft.dpi: 154
+
+Xcursor.theme: Adwaita
+Xcursor.size: 24

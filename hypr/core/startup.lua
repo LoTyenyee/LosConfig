@@ -4,6 +4,11 @@
 local wallpaper = require("apps.defs").wallpaper
 
 hl.on("hyprland.start", function()
+    -- X11 / XWayland 缩放：force_zero_scaling 下 X11 程序只认 Xft.dpi。
+    -- 值在 hypr/Xresources（~/.Xresources 是指向它的符号链接，已入库）。
+    -- 只影响 X11 程序，Wayland 原生程序由合成器 scale 负责。
+    hl.exec_cmd("xrdb -merge ~/.Xresources")
+
     -- 状态栏 (当前改由 systemd 用户服务 dms.service 托管)
     -- hl.exec_cmd(statusBar)
 
