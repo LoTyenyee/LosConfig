@@ -10,14 +10,12 @@ local apps = require("apps.defs")
 
 -- 忽略所有应用的 maximize 请求
 hl.window_rule({
-    name           = "suppress-maximize-events",
     match          = { class = ".*" },
     suppress_event = "maximize",
 })
 
 -- 修复 XWayland 的拖拽假死/黑框问题
 hl.window_rule({
-    name     = "fix-xwayland-drags",
     match    = {
         class      = "^$",
         title      = "^$",
@@ -31,7 +29,6 @@ hl.window_rule({
 
 -- 终端防手抖: 打开后 200ms 内不可快速关闭
 hl.window_rule({
-    name         = "terminal-wait-load",
     match        = { class = "^.*(?i)" .. apps.terminal .. ".*$" },
     no_close_for = 200,
 })
@@ -43,17 +40,14 @@ hl.window_rule({
 -- 特殊工作区辨识边框色 (Catppuccin 主题色: magic/Z=红, maho/X=绿, mofa/C=蓝)
 -- 注意: 此处刻意不设 opacity, 透明度完全由 core/look.lua 的全局 decoration 决定
 hl.window_rule({
-    name         = "special-magic-border",
     match        = { workspace = "special:magic" },
     border_color = "rgba(f38ba8dd)",
 })
 hl.window_rule({
-    name         = "special-maho-border",
     match        = { workspace = "special:maho" },
     border_color = "rgba(a6e3a1dd)",
 })
 hl.window_rule({
-    name         = "special-mofa-border",
     match        = { workspace = "special:mofa" },
     border_color = "rgba(89b4fadd)",
 })
@@ -62,63 +56,16 @@ hl.window_rule({
 -- 3. 系统工具与配置面板 (默认居中悬浮)
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- Hyprland-run
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
--- 网络管理 (NetworkManager)
-hl.window_rule({
-    name   = "network_manager-float",
-    match  = { class = "nm-connection-editor" },
-    float  = true,
-    center = true,
-    size   = "monitor_w*0.3 monitor_h*0.6",
-})
-
--- 蓝牙管理 (Blueman)
-hl.window_rule({
-    name   = "blueman_manager-float",
-    match  = { class = "blueman-manager" },
-    float  = true,
-    center = true,
-    size   = "monitor_w*0.3 monitor_h*0.6",
-})
-
 -- Fcitx5 配置器
 hl.window_rule({
-    name   = "fcitx5_configurator-float",
     match  = { class = "org.fcitx.fcitx5-config-qt" },
     float  = true,
     center = true,
     size   = "monitor_w*0.3 monitor_h*0.6",
 })
 
--- 音量控制器 (Pavucontrol)
-hl.window_rule({
-    name   = "pavucontrol-float",
-    match  = { class = "org.pulseaudio.pavucontrol" },
-    float  = true,
-    center = true,
-    size   = "monitor_w*0.3 monitor_h*0.6",
-})
-
--- Better Control (系统控制中心)
-hl.window_rule({
-    name      = "better-control-float",
-    match     = { initial_title = "Better Control" },
-    float     = true,
-    center    = true,
-    size      = "monitor_w*0.3 monitor_h*0.6",
-    animation = "popin 85%",
-})
-
 -- 任务管理器 (Mission Center)
 hl.window_rule({
-    name   = "mission_center-float",
     match  = { class = "io.missioncenter.MissionCenter" },
     float  = true,
     center = true,
@@ -131,7 +78,6 @@ hl.window_rule({
 
 -- 截图钉窗 (Ctrl+D 区域截图，居中悬浮并钉住)
 hl.window_rule({
-    name     = "swayimg-pinshot",
     match    = { class = "pinshot" },
     float    = true,
     pin      = true,
@@ -141,7 +87,6 @@ hl.window_rule({
 
 -- 图片查看器
 hl.window_rule({
-    name   = "imageViewr-float",
     match  = { class = "^.*(?i)" .. apps.imageViewr .. ".*$" },
     float  = true,
     center = true,
@@ -149,7 +94,6 @@ hl.window_rule({
 
 -- 视频播放器
 hl.window_rule({
-    name   = "videoViewr-float",
     match  = { class = "^.*(?i)" .. apps.videoViewr .. ".*$" },
     float  = true,
     center = true,
@@ -157,7 +101,6 @@ hl.window_rule({
 
 -- 文件管理器
 hl.window_rule({
-    name   = "fileManager-float",
     match  = { class = "^.*(?i)" .. apps.fileManager .. ".*$" },
     float  = true,
     center = true,
@@ -165,7 +108,6 @@ hl.window_rule({
 
 -- 压缩包管理器
 hl.window_rule({
-    name   = "archiver-float",
     match  = { initial_class = "^org.kde.ark$" },
     float  = true,
     center = true,
@@ -173,7 +115,6 @@ hl.window_rule({
 
 -- Motrix Next (下载管理器)
 hl.window_rule({
-    name   = "rayburst-float",
     match  = { initial_class = "rayburst" },
     float  = true,
     center = true,
@@ -186,7 +127,6 @@ hl.window_rule({
 
 -- Steam 子窗口
 hl.window_rule({
-    name   = "steam-subwindows-float",
     match  = { class = "steam", title = "negative:^Steam$" },
     float  = true,
     center = true,
@@ -194,7 +134,6 @@ hl.window_rule({
 
 -- Telegram 弹窗
 hl.window_rule({
-    name   = "telegram-subwindows-float",
     match  = { class = "org.telegram.desktop", title = "negative:^Telegram$" },
     float  = true,
     center = true,
@@ -202,7 +141,6 @@ hl.window_rule({
 
 -- 微信子窗口
 hl.window_rule({
-    name   = "wechat-subwindows-float",
     match  = { class = "wechat", title = "negative:^微信$" },
     float  = true,
     center = true,
@@ -210,8 +148,22 @@ hl.window_rule({
 
 -- QQ 子窗口
 hl.window_rule({
-    name   = "qq-subwindows-float",
     match  = { class = "QQ", title = "negative:^QQ$" },
     float  = true,
     center = true,
+})
+
+-- Alma
+hl.window_rule({
+    match  = { initial_class = "alma", initial_title = "negative:Alma" },
+    float  = true,
+    center = true,
+})
+
+-- GFB
+hl.window_rule({
+    match  = { initial_title = "GUI.for.SingBox" },
+    float  = true,
+    center = true,
+    size   = "monitor_w*0.6 monitor_h*0.7",
 })

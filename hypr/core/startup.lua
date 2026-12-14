@@ -21,8 +21,8 @@ hl.on("hyprland.start", function()
     -- 通知守护 (当前未启用)
     -- hl.exec_cmd(notifier)
 
-    -- sing-box 面板 (改由 systemd 服务 webui-for-singbox 托管)
-    -- hl.exec_cmd("singboxUi")
+    -- 代理客户端 GUI.for.SingBox (最小化到托盘启动)
+    hl.exec_cmd("GUI.for.SingBox --window-start-state=minimised")
 
     -- Sunshine 串流主机服务
     hl.exec_cmd("sunshine")

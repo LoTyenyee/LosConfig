@@ -20,6 +20,7 @@ application/wps-office.pptx=impress.desktop;
 x-scheme-handler/rayburst=rayburst-handler.desktop;
 
 [Default Applications]
+x-scheme-handler/alma=com.yetone.alma.url-handler.desktop
 application/json=code-3.desktop
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-2.desktop
 application/zip=ark-2.desktop
@@ -52,3 +53,4 @@ x-scheme-handler/ton=org.telegram.desktop.desktop
 x-scheme-handler/ccswitch=cc-switch-handler.desktop
 application/wps-office.pptx=impress.desktop
 x-scheme-handler/rayburst=rayburst-handler.desktop
+x-scheme-handler/magpie=magpie.desktop
