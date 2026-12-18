@@ -20,3 +20,10 @@ compinit
 
 # 启用starship
 eval "$(starship init zsh)"
+
+# >>> magpie agy >>>
+unalias agy 2>/dev/null || true
+agy() {
+  if [ -x '/run/current-system/sw/bin/magpie' ]; then '/run/current-system/sw/bin/magpie' agy run "$@"; else command agy "$@"; fi
+}
+# <<< magpie agy <<<

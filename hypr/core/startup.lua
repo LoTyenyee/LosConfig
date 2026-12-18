@@ -21,9 +21,6 @@ hl.on("hyprland.start", function()
     -- 通知守护 (当前未启用)
     -- hl.exec_cmd(notifier)
 
-    -- 代理客户端 GUI.for.SingBox (最小化到托盘启动)
-    hl.exec_cmd("GUI.for.SingBox --window-start-state=minimised")
-
     -- Sunshine 串流主机服务
     hl.exec_cmd("sunshine")
 
@@ -39,8 +36,7 @@ hl.on("hyprland.start", function()
     -- 空闲息屏/锁屏守护 (配置在 ~/.config/hypr/hypridle.conf)
     -- hl.exec_cmd("hypridle")
 
-    -- Fcitx5 输入法守护
-    hl.exec_cmd("fcitx5 -d --replace")
+    -- Fcitx5 输入法守护：已迁到 systemd 用户服务（modules/desktop/user-autostart.nix）
 
     -- 开机自启 pi: 静默开在特殊工作区 (scratchpad), 平时不可见
     -- hl.exec_cmd("[workspace special:magic silent] " .. terminal .. " --title pi pi")

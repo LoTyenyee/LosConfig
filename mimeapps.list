@@ -54,3 +54,7 @@ x-scheme-handler/ccswitch=cc-switch-handler.desktop
 application/wps-office.pptx=impress.desktop
 x-scheme-handler/rayburst=rayburst-handler.desktop
 x-scheme-handler/magpie=magpie.desktop
+x-scheme-handler/clash-nyanpasu=clash-nyanpasu-handler.desktop
+x-scheme-handler/clash=flclash-url-handler.desktop
+x-scheme-handler/clashmeta=flclash-url-handler.desktop
+x-scheme-handler/flclash=flclash-url-handler.desktop
