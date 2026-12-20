@@ -2,7 +2,8 @@
 -- 参考: https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 --       https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
-local apps = require("apps.defs")
+local apps    = require("apps.defs")
+local cascade = require("features.cascade")
 
 -- ═══════════════════════════════════════════════════════════════════════════
 -- 1. 系统底层与合成器修复
@@ -166,4 +167,10 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = "monitor_w*0.6 monitor_h*0.7",
+})
+
+-- mat figure (Syslab): 浮动并按已打开图窗数量自动错位悬浮
+cascade.float({
+    name  = "matplotlib",
+    match = { initial_class = "matplotlib" },
 })

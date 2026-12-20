@@ -2,7 +2,6 @@
 application/json=code-3.desktop;code-2.desktop;
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-2.desktop;libreoffice.desktop;
 application/zip=ark-2.desktop;ark.desktop;
-text/plain=userapp-stm32cubemx-96JYX3.desktop;code.desktop;userapp-stm32cubemx-5R4WX3.desktop;
 x-scheme-handler/tg=org.telegram.desktop.desktop;
 x-scheme-handler/tonsite=org.telegram.desktop.desktop;
 text/markdown=code.desktop;
@@ -18,13 +17,13 @@ x-scheme-handler/geo=dms-open.desktop;
 x-scheme-handler/ton=org.telegram.desktop.desktop;
 application/wps-office.pptx=impress.desktop;
 x-scheme-handler/rayburst=rayburst-handler.desktop;
+text/plain=dev.duxlabs.shell.notepad.desktop;
 
 [Default Applications]
 x-scheme-handler/alma=com.yetone.alma.url-handler.desktop
 application/json=code-3.desktop
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-2.desktop
 application/zip=ark-2.desktop
-text/plain=code.desktop
 x-scheme-handler/discord-1216669957799018608=discord-1216669957799018608.desktop
 text/html=google-chrome.desktop
 x-scheme-handler/http=google-chrome.desktop
@@ -55,6 +54,7 @@ application/wps-office.pptx=impress.desktop
 x-scheme-handler/rayburst=rayburst-handler.desktop
 x-scheme-handler/magpie=magpie.desktop
 x-scheme-handler/clash-nyanpasu=clash-nyanpasu-handler.desktop
-x-scheme-handler/clash=flclash-url-handler.desktop
+x-scheme-handler/clash=clash-nyanpasu-handler.desktop
 x-scheme-handler/clashmeta=flclash-url-handler.desktop
 x-scheme-handler/flclash=flclash-url-handler.desktop
+text/plain=dev.duxlabs.shell.notepad.desktop

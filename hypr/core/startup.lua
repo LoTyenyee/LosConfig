@@ -24,6 +24,12 @@ hl.on("hyprland.start", function()
     -- Sunshine 串流主机服务
     hl.exec_cmd("sunshine")
 
+    -- 托盘常驻应用
+    -- Alma（登录时静默启动；用绝对路径避免落到 ~/.local/bin/alma 这个 CLI 入口）
+    hl.exec_cmd("/run/current-system/sw/bin/alma --mygo-opened-at-login")
+    -- magpie（托盘模式）
+    hl.exec_cmd("/run/current-system/sw/bin/magpie tray")
+
     -- aria2 RPC 服务 (当前未启用)
     -- hl.exec_cmd("aria2c --enable-rpc -x 16 --split=16 -d ~/Downloads -D")
 

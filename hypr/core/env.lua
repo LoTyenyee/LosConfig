@@ -21,9 +21,9 @@ hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- 代理设置 (默认本机 sing-box 入口)
+-- 代理设置 (本机网关入口 17890：proxy-mode on/off 手动切 mihomo selector → sing-box 20122 / 直连)
 -- local proxy_host = "192.168.6.5:20122"  -- 局域网备选
-local proxy_host = "127.0.0.1:20122"
+local proxy_host = "127.0.0.1:17890"
 hl.env("http_proxy", "http://" .. proxy_host)
 hl.env("https_proxy", "http://" .. proxy_host)
 hl.env("all_proxy", "socks5://" .. proxy_host)

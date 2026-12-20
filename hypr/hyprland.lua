@@ -12,6 +12,7 @@ require("core.startup")      -- 自启服务与常驻守护 (walker, sunshine, p
 
 -- 2. 动态特性与增强逻辑 (带 timer、电源联动、多工作区上下文)
 require("features.power")    -- EPP 电源模式自动切档与低电梯级安全防护
+require("features.cascade")  -- 通用悬浮窗口错位排布 (由 apps.rules 声明规则)
 
 -- 3. 窗口行为与规则
 require("apps.rules")        -- 窗口规则、特殊区半透明联动、各类应用弹窗浮动
