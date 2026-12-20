@@ -23,6 +23,11 @@
 # Dux-shell
 !dms/**
 !DankMaterialShell/**
+dms/.changelog-*
+dms/.firstlaunch
+dms/plugins.lock.json
+dms/icc.json
+dms/firefox.css
 # zsh
 !zsh/**
 zsh/.histfile
@@ -33,6 +38,7 @@ zsh/.zcompdump
 !fcitx5/profile
 !fcitx5/config
 !fcitx5/conf/notifications.conf
+fcitx5/conf/cached_layouts
 !rime/**
 # walker
 !walker/**
