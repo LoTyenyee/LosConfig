@@ -47,3 +47,5 @@ fcitx5/conf/cached_layouts
 !gtk-4.0/**
 # swayimg
 !swayimg/**
+! go-musicfox
+!go-musicfox/**
